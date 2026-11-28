@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import mark from '../../Logomark.png'
+import { KineticSculpture } from '../components/kinetic-sculpture'
 
 export const Route = createFileRoute('/')({ component: Home })
 const services = [
@@ -62,19 +62,20 @@ function Home() {
     () => {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-copy > *', {
-          y: 24,
-          opacity: 0,
-          stagger: 0.09,
-          duration: 0.75,
-          ease: 'power3.out',
-        })
-        gsap.from('.orb', {
-          rotation: -18,
-          scale: 0.86,
-          duration: 1.3,
-          ease: 'power3.out',
-        })
+        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
+        intro
+          .from('.headline-line > span', {
+            yPercent: 110,
+            rotation: 4,
+            transformOrigin: 'left bottom',
+            stagger: 0.12,
+            duration: 0.95,
+          })
+          .from(
+            '.hero-copy > p, .hero-copy .actions',
+            { y: 12, opacity: 0, duration: 0.6, stagger: 0.07 },
+            0.15,
+          )
         const observer = new IntersectionObserver((entries) =>
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -99,10 +100,15 @@ function Home() {
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">Creative-tech ecosystem</p>
-          <h1>
-            Where creativity
-            <br />
-            meets <em>technology.</em>
+          <h1 aria-label="Where creativity meets technology.">
+            <span className="headline-line">
+              <span>Where creativity</span>
+            </span>
+            <span className="headline-line">
+              <span>
+                meets <em>technology.</em>
+              </span>
+            </span>
           </h1>
           <p>
             We help brands shape how they look, tell their story and reach the
@@ -117,10 +123,7 @@ function Home() {
             <a href="#work">Explore our work ↓</a>
           </div>
         </div>
-        <div className="orb" aria-hidden="true">
-          <div />
-          <img src={mark} alt="" />
-        </div>
+        <KineticSculpture />
       </section>
       <section id="services">
         <p className="eyebrow">Our services</p>
@@ -160,7 +163,11 @@ function Home() {
             <h3>{services[category][3]}</h3>
             <p>{briefs[category]}</p>
           </div>
-          <img src={mark} alt="" />
+          <div key={'art-' + category} className="study-art" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <i key={i} style={{ '--i': i } as React.CSSProperties} />
+            ))}
+          </div>
         </article>
       </section>
       <section id="about">
