@@ -84,7 +84,9 @@ function Home() {
           }),
         )
         root.current
-          ?.querySelectorAll('section > h2, .service')
+          ?.querySelectorAll(
+            'section > h2, .service, .profiles article, .quote',
+          )
           .forEach((el) => observer.observe(el))
         return () => observer.disconnect()
       })
@@ -146,9 +148,11 @@ function Home() {
           ))}
         </div>
         <article className={'study study-' + category} aria-live="polite">
-          <span>Concept preview</span>
-          <h3>{services[category][3]}</h3>
-          <p>{briefs[category]}</p>
+          <div className="study-copy" key={category}>
+            <span>Concept preview</span>
+            <h3>{services[category][3]}</h3>
+            <p>{briefs[category]}</p>
+          </div>
           <img src={mark} alt="" />
         </article>
       </section>
