@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContactDothtmlRouteImport } from './routes/contact[.]html'
+import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
+import { Route as SuccessRouteImport } from './routes/success'
+import { Route as SuccessDothtmlRouteImport } from './routes/success[.]html'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactDothtmlRoute = ContactDothtmlRouteImport.update({
+  id: '/contact.html',
+  path: '/contact.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
+  id: '/index.html',
+  path: '/index.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuccessRoute = SuccessRouteImport.update({
+  id: '/success',
+  path: '/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuccessDothtmlRoute = SuccessDothtmlRouteImport.update({
+  id: '/success.html',
+  path: '/success.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/contact.html': typeof ContactDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/success': typeof SuccessRoute
+  '/success.html': typeof SuccessDothtmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/contact.html': typeof ContactDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/success': typeof SuccessRoute
+  '/success.html': typeof SuccessDothtmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/contact.html': typeof ContactDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/success': typeof SuccessRoute
+  '/success.html': typeof SuccessDothtmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/contact.html'
+    | '/index.html'
+    | '/success'
+    | '/success.html'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/contact.html'
+    | '/index.html'
+    | '/success'
+    | '/success.html'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/contact.html'
+    | '/index.html'
+    | '/success'
+    | '/success.html'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  ContactDothtmlRoute: typeof ContactDothtmlRoute
+  IndexDothtmlRoute: typeof IndexDothtmlRoute
+  SuccessRoute: typeof SuccessRoute
+  SuccessDothtmlRoute: typeof SuccessDothtmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact.html': {
+      id: '/contact.html'
+      path: '/contact.html'
+      fullPath: '/contact.html'
+      preLoaderRoute: typeof ContactDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index.html': {
+      id: '/index.html'
+      path: '/index.html'
+      fullPath: '/index.html'
+      preLoaderRoute: typeof IndexDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/success': {
+      id: '/success'
+      path: '/success'
+      fullPath: '/success'
+      preLoaderRoute: typeof SuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/success.html': {
+      id: '/success.html'
+      path: '/success.html'
+      fullPath: '/success.html'
+      preLoaderRoute: typeof SuccessDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  ContactDothtmlRoute: ContactDothtmlRoute,
+  IndexDothtmlRoute: IndexDothtmlRoute,
+  SuccessRoute: SuccessRoute,
+  SuccessDothtmlRoute: SuccessDothtmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
