@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { observeMotion } from './viewport-motion'
 import mark from '../../Logomark.png'
 
 // A twisted ribbon built from thin metallic hoops. Each slice occupies
@@ -20,30 +21,36 @@ export function KineticSculpture() {
       const element = stage.current!
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.sculpture-slice', {
+        const entrance = gsap.timeline({ paused: true })
+        entrance.from('.sculpture-slice', {
           rotationZ: '-=75',
           scale: 0.46,
-          stagger: 0.012,
-          duration: 1.45,
+          stagger: 0.024,
+          duration: 2.4,
           ease: 'power3.out',
         })
-        gsap.from('.sculpture-seal', {
-          scale: 0.65,
-          rotation: -28,
-          duration: 1.25,
-          ease: 'back.out(1.2)',
-        })
+        entrance.from(
+          '.sculpture-seal',
+          {
+            scale: 0.65,
+            rotation: -28,
+            duration: 2.1,
+            ease: 'back.out(1.2)',
+          },
+          0,
+        )
+        return observeMotion(element, (playing) => entrance.paused(!playing))
       })
       media.add(
         '(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',
         () => {
           const object = element.querySelector('.sculpture-object')!
           const rotateX = gsap.quickTo(object, 'rotationX', {
-            duration: 0.7,
+            duration: 1.1,
             ease: 'power3.out',
           })
           const rotateY = gsap.quickTo(object, 'rotationY', {
-            duration: 0.7,
+            duration: 1.1,
             ease: 'power3.out',
           })
           function move(event: PointerEvent) {

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { observeMotion } from '../components/viewport-motion'
 import { KineticSculpture } from '../components/kinetic-sculpture'
 
 export const Route = createFileRoute('/')({ component: Home })
@@ -62,38 +63,62 @@ function Home() {
     () => {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-        intro
-          .from('.headline-line > span', {
+        const cleanups: Array<() => void> = []
+        const scope = root.current!
+        const title = scope.querySelector('h1')!
+        const headline = gsap.from(
+          title.querySelectorAll('.headline-line > span'),
+          {
+            paused: true,
             yPercent: 110,
             rotation: 4,
             transformOrigin: 'left bottom',
-            stagger: 0.12,
-            duration: 0.95,
-          })
-          .from(
-            '.hero-copy > p, .hero-copy .actions',
-            { y: 12, opacity: 0, duration: 0.6, stagger: 0.07 },
-            0.15,
-          )
-        const observer = new IntersectionObserver((entries) =>
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              gsap.fromTo(entry.target, { y: 18 }, { y: 0, duration: 0.65 })
-              observer.unobserve(entry.target)
-            }
-          }),
+            duration: 1.7,
+            stagger: 0.22,
+            ease: 'power3.out',
+          },
         )
-        root.current
-          ?.querySelectorAll(
-            'section > h2, .service, .profiles article, .quote',
+        cleanups.push(
+          observeMotion(title, (playing) => headline.paused(!playing)),
+        )
+        scope
+          .querySelectorAll(
+            '.hero-copy > p, .hero-copy .actions, section > h2, .profiles article, .quote',
           )
-          .forEach((el) => observer.observe(el))
-        return () => observer.disconnect()
+          .forEach((element) => {
+            const reveal = gsap.from(element, {
+              paused: true,
+              y: 16,
+              duration: 1.4,
+              ease: 'power2.out',
+            })
+            cleanups.push(
+              observeMotion(element, (playing) => reveal.paused(!playing)),
+            )
+          })
+        return () => cleanups.forEach((cleanup) => cleanup())
       })
       return () => media.revert()
     },
     { scope: root },
+  )
+  useGSAP(
+    () => {
+      const cleanups = Array.from(
+        root.current!.querySelectorAll('.study-copy, .study-art'),
+      ).map((element) => {
+        element.classList.add('motion-ready')
+        const stop = observeMotion(element, (playing) =>
+          element.classList.toggle('in-view', playing),
+        )
+        return () => {
+          stop()
+          element.classList.remove('motion-ready', 'in-view')
+        }
+      })
+      return () => cleanups.forEach((cleanup) => cleanup())
+    },
+    { scope: root, dependencies: [category], revertOnUpdate: true },
   )
   return (
     <main ref={root}>
