@@ -594,7 +594,7 @@ button:disabled {
   height: auto;
   object-fit: cover;
 }
-.service-panel > div {
+.service-description {
   padding: clamp(1.4rem, 3.5vw, 4rem);
 }
 .service-panel h3 {
@@ -669,5 +669,29 @@ button:disabled {
   }
   .studio-nav .nav-consult {
     padding-inline: 0.55rem;
+  }
+}
+
+.service-image {
+  position: relative;
+  overflow: hidden;
+}
+.service-curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+}
+.service-curtain i {
+  background: var(--burgundy);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-tabs button {
+    transition:
+      background-color 0.65s ease,
+      border-color 0.65s ease;
   }
 }
