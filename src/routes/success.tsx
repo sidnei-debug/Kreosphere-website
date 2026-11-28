@@ -9,8 +9,10 @@ function Success() {
       <p className="eyebrow">Project enquiry</p>
       <h1>Enquiry received.</h1>
       <p>
-        Thank you for reaching out to Kreosphere. We’ve received your project
-        enquiry and will get back to you soon.
+        Thank you for sharing your brief. Our team will review it and use the
+        contact details you provided to discuss the project. If you have
+        reference images, an existing website or a launch date in mind, keep
+        them handy for that conversation.
       </p>
       <div className="actions">
         <Link className="pill" to="/">

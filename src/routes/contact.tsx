@@ -57,8 +57,9 @@ function Contact() {
       <p className="eyebrow">Project enquiry</p>
       <h1>Book a consultation.</h1>
       <p>
-        Tell us what you have in mind. Our team will get in touch to discuss
-        your project.
+        What are you planning, and where would you like a hand? Pick the service
+        closest to your brief and mention any others in the project details. If
+        your budget or timing is still open, you can leave those fields blank.
       </p>
       <form onSubmit={submit}>
         <label>
@@ -94,8 +95,19 @@ function Contact() {
           </label>
         ))}
         <label className="wide">
-          Project details *<textarea name="message" rows={5} required />
+          Project details *
+          <textarea
+            name="message"
+            rows={5}
+            required
+            aria-describedby="brief-help"
+          />
         </label>
+        <p id="brief-help" className="wide">
+          Tell us about your audience, what you already have and what you need
+          us to make. For example, “We have packaging for our new coffee blend
+          and need product photos for our online shop before launch.”
+        </p>
         {error && (
           <p className="wide" role="alert">
             {error}
