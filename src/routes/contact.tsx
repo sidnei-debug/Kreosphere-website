@@ -73,8 +73,8 @@ function Contact() {
           <input name="email" type="email" autoComplete="email" required />
         </label>
         <label>
-          Phone number
-          <input name="phone" type="tel" autoComplete="tel" />
+          Phone number *
+          <input name="phone" type="tel" autoComplete="tel" required />
         </label>
         <label className="wide">
           Project name *<input name="project" required />
