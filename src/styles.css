@@ -327,3 +327,34 @@ button:disabled {
     scroll-behavior: smooth;
   }
 }
+.study p {
+  max-width: min(51ch, 75%);
+}
+.profile-label,
+.quote figcaption {
+  margin: 2.5rem 0 1rem;
+  color: var(--rose);
+  font:
+    600 1rem 'DM Sans',
+    sans-serif;
+  letter-spacing: normal;
+}
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1.5rem;
+}
+.profiles article {
+  border-top: 1px solid var(--rose);
+  padding-top: 1.2rem;
+}
+.quote {
+  margin: 0;
+}
+.quote blockquote {
+  margin: 0;
+  max-width: 32ch;
+  font:
+    600 clamp(1.6rem, 3vw, 3rem)/1.2 'Bricolage Grotesque',
+    sans-serif;
+}

@@ -31,6 +31,30 @@ const services = [
     'Interface studies',
   ],
 ]
+const briefs = [
+  'A neighbourhood bakery needs a mark that reads on a paper bag, a shop window and a thumb-sized social avatar.',
+  'A ceramicist is launching a new collection. The brief pairs close-up glaze photography with a short film of the throwing process.',
+  'An independent record shop is planning a listening night. Posters, artist introductions and a release-day countdown carry the campaign.',
+  'A furniture maker needs a mobile catalogue where customers can compare finishes and enquire about a made-to-order piece.',
+]
+const profiles = [
+  [
+    'Brand designer',
+    'Starts with the sketchbook, then tests the identity on the smallest label and the largest sign.',
+  ],
+  [
+    'Visual producer',
+    'Builds the shot list, directs the shoot and finds the frames that tell the story.',
+  ],
+  [
+    'Campaign strategist',
+    'Turns the launch brief into a publishing calendar with a clear purpose for each post.',
+  ],
+  [
+    'Developer',
+    'Translates the design into a fast, accessible experience and tests it on real screens.',
+  ],
+]
 function Home() {
   const root = useRef<HTMLElement>(null)
   const [category, setCategory] = useState(0)
@@ -124,6 +148,7 @@ function Home() {
         <article className={'study study-' + category} aria-live="polite">
           <span>Concept preview</span>
           <h3>{services[category][3]}</h3>
+          <p>{briefs[category]}</p>
           <img src={mark} alt="" />
         </article>
       </section>
@@ -142,10 +167,26 @@ function Home() {
           Design, production, marketing and development work together on a brand
           launch. You can also work with us on an individual service.
         </p>
+        <h3 className="profile-label">Sample team profiles</h3>
+        <div className="profiles">
+          {profiles.map(([role, description]) => (
+            <article key={role}>
+              <h3>{role}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
       </section>
       <section id="testimonials">
         <h2>Testimonials</h2>
-        <p>Client stories will appear here when available.</p>
+        <figure className="quote">
+          <figcaption>Sample testimonial · Brand launch</figcaption>
+          <blockquote>
+            “The first time we saw the packaging beside the website, it felt
+            like the same brand. Even the little thank-you card sounded like
+            us.”
+          </blockquote>
+        </figure>
       </section>
       <section className="closing">
         <h2>Let’s build something great.</h2>
