@@ -7,6 +7,7 @@ import {
 import { Menu } from 'lucide-react'
 import { DropdownMenu } from 'radix-ui'
 import { Button } from '../components/ui/button'
+import { introBootstrap, StudioIntro } from '../components/studio-intro'
 import appCss from '../styles.css?url'
 import logo from '../../IT project- Kreosphere build logo white secondary.png'
 
@@ -36,11 +37,13 @@ const sections = [
 
 function Document({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
         <HeadContent />
       </head>
       <body>
+        <StudioIntro />
         <header className="studio-nav">
           <Link to="/" aria-label="Kreosphere home">
             <img src={logo} alt="Kreosphere" />
