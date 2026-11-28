@@ -1,3 +1,15 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@theme inline {
+  --color-popover: var(--wine);
+  --color-popover-foreground: var(--white);
+  --color-accent: var(--burgundy);
+  --color-accent-foreground: var(--white);
+  --color-ring: var(--rose);
+  --color-input: var(--rose);
+  --color-muted-foreground: #e6bfcb;
+}
 :root {
   --wine: #381621;
   --burgundy: #4b1d2b;
@@ -132,19 +144,6 @@ small {
 footer {
   background: var(--wine);
 }
-.services {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.6rem;
-  margin-top: 2.5rem;
-}
-.service {
-  border-top: 1px solid var(--rose);
-  padding-top: 1rem;
-}
-.service h3 {
-  margin-top: 1em;
-}
 .filters {
   gap: 0.6rem;
   margin: 2rem 0 1rem;
@@ -258,9 +257,6 @@ button:disabled {
   .hero {
     grid-template-columns: 1fr;
   }
-  .services {
-    grid-template-columns: 1fr 1fr;
-  }
   .page form {
     grid-template-columns: 1fr;
   }
@@ -272,9 +268,6 @@ button:disabled {
   }
 }
 @media (max-width: 440px) {
-  .services {
-    grid-template-columns: 1fr;
-  }
   .actions {
     gap: 0.9rem;
   }
@@ -499,4 +492,106 @@ button:disabled {
 .study-copy.motion-ready.in-view,
 .study-art.motion-ready.in-view i {
   animation-play-state: running;
+}
+.service-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  margin: 2rem 0 1rem;
+}
+.service-tabs button {
+  font:
+    600 1rem/1.35 'DM Sans',
+    sans-serif;
+  padding: 0.9rem;
+  color: var(--white);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid #825565;
+  cursor: pointer;
+}
+.service-tabs button[aria-selected='true'] {
+  background: #613045;
+  border-color: var(--rose);
+}
+.service-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  background: var(--burgundy);
+}
+.service-panel img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  height: auto;
+  object-fit: cover;
+}
+.service-panel > div {
+  padding: clamp(1.4rem, 3.5vw, 4rem);
+}
+.service-panel h3 {
+  font-size: clamp(2rem, 3.4vw, 3.8rem);
+}
+.service-panel p {
+  max-width: 43ch;
+}
+.service-panel a {
+  display: inline-block;
+  margin-top: 0.6rem;
+}
+@media (max-width: 760px) {
+  .service-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .service-panel:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+  .service-panel img {
+    aspect-ratio: 1.9;
+  }
+}
+
+.service-tabs {
+  width: 100%;
+  height: auto;
+  background: transparent;
+  padding: 0;
+}
+.service-tabs button {
+  white-space: normal;
+  height: auto;
+}
+.select-field {
+  display: grid;
+  gap: 0.4rem;
+}
+.select-field [data-slot='select-trigger'] {
+  width: 100%;
+  height: auto;
+  text-align: left;
+  color: var(--white);
+  background: var(--wine);
+  border: 1px solid #bf8094;
+  border-radius: 0.5rem;
+  padding: 0.85rem;
+  font: inherit;
+  cursor: pointer;
+}
+[data-slot='select-content'] {
+  border: 1px solid var(--rose);
+  border-radius: 0.5rem;
+}
+[data-slot='select-item'][data-highlighted] {
+  background: var(--berry);
+}
+.page [data-slot='input'] {
+  height: auto;
+}
+.page label {
+  line-height: 1.55;
+}
+:where([data-slot]):focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
 }

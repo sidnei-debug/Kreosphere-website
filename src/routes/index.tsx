@@ -3,6 +3,8 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { observeMotion } from '../components/viewport-motion'
+import { Button } from '@/components/ui/button'
+import { ServiceTabs } from '../components/service-tabs'
 import { KineticSculpture } from '../components/kinetic-sculpture'
 
 export const Route = createFileRoute('/')({ component: Home })
@@ -153,15 +155,7 @@ function Home() {
       <section id="services">
         <p className="eyebrow">Our services</p>
         <h2>Creativity without limits.</h2>
-        <div className="services">
-          {services.map(([name, desc], i) => (
-            <article className="service" key={name}>
-              <small>0{i + 1}</small>
-              <h3>{name}</h3>
-              <p>{desc}</p>
-            </article>
-          ))}
-        </div>
+        <ServiceTabs services={services} />
       </section>
       <section id="work">
         <p className="eyebrow">Portfolio previews</p>
@@ -173,13 +167,14 @@ function Home() {
         </p>
         <div className="filters">
           {services.map((s, i) => (
-            <button
+            <Button
+              variant="outline"
               key={s[2]}
               aria-pressed={category === i}
               onClick={() => setCategory(i)}
             >
               {s[2]}
-            </button>
+            </Button>
           ))}
         </div>
         <article className={'study study-' + category} aria-live="polite">

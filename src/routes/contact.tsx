@@ -2,6 +2,18 @@ import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { options } from '../components/enquiry-options'
 
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
+
 export const Route = createFileRoute('/contact')({
   head: () => ({ meta: [{ title: 'Book a consultation — Kreosphere' }] }),
   component: Contact,
@@ -22,6 +34,9 @@ function Contact() {
     if (sending.current) return
     const data = new FormData(event.currentTarget)
     const inquiry = Object.fromEntries(data)
+    for (const key of ['budget', 'timeline', 'source']) {
+      if (inquiry[key] === 'unspecified' || !inquiry[key]) inquiry[key] = ''
+    }
     inquiry.message =
       String(data.get('project')) + '\n\n' + String(data.get('message'))
     delete inquiry.project
@@ -62,47 +77,56 @@ function Contact() {
         your budget or timing is still open, you can leave those fields blank.
       </p>
       <form onSubmit={submit}>
-        <label>
-          Your name *<input name="name" autoComplete="name" required />
-        </label>
-        <label>
+        <Label>
+          Your name *<Input name="name" autoComplete="name" required />
+        </Label>
+        <Label>
           Agency or company
-          <input name="company" autoComplete="organization" />
-        </label>
-        <label>
+          <Input name="company" autoComplete="organization" />
+        </Label>
+        <Label>
           Email *
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-        <label>
+          <Input name="email" type="email" autoComplete="email" required />
+        </Label>
+        <Label>
           Phone number *
-          <input name="phone" type="tel" autoComplete="tel" required />
-        </label>
-        <label className="wide">
-          Project name *<input name="project" required />
-        </label>
+          <Input name="phone" type="tel" autoComplete="tel" required />
+        </Label>
+        <Label className="wide">
+          Project name *<Input name="project" required />
+        </Label>
         {(Object.keys(labels) as Array<keyof typeof labels>).map((key) => (
-          <label key={key}>
-            {labels[key]}
-            {key === 'service' ? ' *' : ''}
-            <select name={key} defaultValue="" required={key === 'service'}>
-              <option value="">Select an option</option>
-              {options[key].map(([value, label]) => (
-                <option key={value} value={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="select-field" key={key}>
+            <Label htmlFor={'enquiry-' + key}>
+              {labels[key]}
+              {key === 'service' ? ' *' : ''}
+            </Label>
+            <Select name={key} required={key === 'service'}>
+              <SelectTrigger id={'enquiry-' + key}>
+                <SelectValue placeholder="Select an option" />
+              </SelectTrigger>
+              <SelectContent position="popper">
+                {key !== 'service' && (
+                  <SelectItem value="unspecified">Leave unspecified</SelectItem>
+                )}
+                {options[key].map(([value, label]) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         ))}
-        <label className="wide">
+        <Label className="wide">
           Project details *
-          <textarea
+          <Textarea
             name="message"
             rows={5}
             required
             aria-describedby="brief-help"
           />
-        </label>
+        </Label>
         <p id="brief-help" className="wide">
           Tell us about your audience, what you already have and what you need
           us to make. For example, “We have packaging for our new coffee blend
@@ -113,9 +137,9 @@ function Contact() {
             {error}
           </p>
         )}
-        <button className="pill" disabled={busy}>
+        <Button className="pill" disabled={busy}>
           {busy ? 'Sending…' : 'Send project enquiry ↗'}
-        </button>
+        </Button>
       </form>
     </main>
   )
