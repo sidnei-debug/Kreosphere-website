@@ -39,3 +39,5 @@ export const inquiries = pgTable(
   },
   (t) => [index('inquiries_recent_idx').on(t.createdAt, t.id)],
 )
+
+export type Inquiries = typeof inquiries.$inferSelect

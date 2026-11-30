@@ -1,23 +1,70 @@
 import Fastify, { type FastifyReply, type FastifyRequest } from 'fastify'
+import swagger from '@fastify/swagger'
+import swaggerUi from '@fastify/swagger-ui'
 import { auth } from './lib/auth'
 import { fromNodeHeaders } from 'better-auth/node'
 
-const app = Fastify({
+import { db } from './lib/db'
+import { InquiryRepository } from './repositories/inquiry.repository'
+import { InquiryService } from './services/inquiry.service'
+import { inquiryRoutes } from './routes/inquiry.routes'
+
+export const app = Fastify({
   logger: true,
 })
 
-app.get('/health', (req: FastifyRequest, res: FastifyReply) => {
-  const timestamp = new Date().toISOString().split('T')[0]
-  res.send({
-    timestamp,
-    status: 'ok',
-    message: 'API up and running',
-  })
+await app.register(swagger, {
+  openapi: {
+    openapi: '3.0.3',
+    info: { title: 'Kreosphere API', version: '1.0.0' },
+    components: {
+      securitySchemes: {
+        staffSession: {
+          type: 'apiKey',
+          in: 'cookie',
+          name: (await auth.$context).authCookies.sessionToken.name,
+          description:
+            'Sign in as an admin on this origin before trying protected requests.',
+        },
+      },
+    },
+  },
 })
+await app.register(swaggerUi, { routePrefix: '/docs' })
+
+app.get(
+  '/health',
+  {
+    schema: {
+      tags: ['Health'],
+      summary: 'Check API health',
+      response: {
+        200: {
+          type: 'object',
+          required: ['timestamp', 'status', 'message'],
+          properties: {
+            timestamp: { type: 'string', format: 'date' },
+            status: { type: 'string' },
+            message: { type: 'string' },
+          },
+        },
+      },
+    },
+  },
+  (req: FastifyRequest, res: FastifyReply) => {
+    const timestamp = new Date().toISOString().split('T')[0]
+    res.send({
+      timestamp,
+      status: 'ok',
+      message: 'API up and running',
+    })
+  },
+)
 
 app.route({
   method: ['GET', 'POST'],
   url: '/api/auth/*',
+  schema: { hide: true },
   async handler(request, reply) {
     try {
       // Construct request URL
@@ -47,6 +94,12 @@ app.route({
   },
 })
 
-app.listen({ port: 8000 }, () => {
-  console.log('app is running on port 8000')
+app.register(inquiryRoutes, {
+  prefix: '/api/v1',
+  service: new InquiryService(
+    new InquiryRepository(db),
+    process.env.INQUIRY_NOTIFICATION_EMAIL,
+  ),
 })
+
+if (import.meta.main) await app.listen({ port: 8000 })

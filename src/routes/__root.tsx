@@ -142,6 +142,7 @@ function Document({ children }: { children: React.ReactNode }) {
                       href={href}
                       aria-label={'Kreosphere on ' + name}
                       title={name}
+                      target="blank"
                     >
                       <img src={icon} alt="" width="23" height="23" />
                     </a>
