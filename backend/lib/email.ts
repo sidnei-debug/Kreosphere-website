@@ -1,5 +1,5 @@
 import { Resend } from 'resend'
-import { requireEnv } from './requireEnv'
+import { requireEnv } from '../utils/requireEnv'
 
 const resend = new Resend(requireEnv('RESEND_API_KEY'))
 
