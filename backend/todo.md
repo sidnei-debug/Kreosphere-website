@@ -13,24 +13,24 @@ All paths in this checklist start with `/api/v1`. Staff includes editors and adm
 
 ### 2. Mount media routes for project images
 
-- [ ] **Staff** · `POST /staff/media` accepts one multipart image, validates it, and returns its ID, MIME type, and byte size with 201.
-- [ ] **Staff** · `GET /staff/media/:id` streams an image for dashboard preview with private, no-store caching.
-- [ ] **Public** · `GET /media/:id` streams an image referenced by published content. Return 404 for missing or draft-only assets.
+- [x] **Staff** · `POST /staff/media` accepts one multipart image, validates it, and returns its ID, MIME type, and byte size with 201.
+- [x] **Staff** · `GET /staff/media/:id` streams an image for dashboard preview with private, no-store caching.
+- [x] **Public** · `GET /media/:id` streams an image referenced by published content. Return 404 for missing or draft-only assets.
 
 ### 3. Mount project draft and publishing routes
 
-- [ ] **Staff** · `POST /staff/projects` creates a project with its stable slug and first draft. Return the ID and revision with 201.
-- [ ] **Staff** · `GET /staff/projects` lists one draft summary per project, including unpublished projects.
-- [ ] **Staff** · `GET /staff/projects/:id/draft` opens the latest editable revision with its slug and full draft.
-- [ ] **Staff** · `PUT /staff/projects/:id/draft` replaces the draft at the expected revision. Return the new revision or 409 on conflict.
-- [ ] **Admin** · `POST /staff/projects/:id/publish` publishes the previewed revision. Return the published revision, 409 for a stale preview, or 422 for incomplete content.
-- [ ] **Admin** · `DELETE /staff/projects/:id/publication` removes the live project while retaining its draft. Return 204.
-- [ ] **Admin** · `PUT /staff/projects/order` sets the display order of all published projects in one transaction. Return 204.
+- [x] **Staff** · `POST /staff/projects` creates a project with its stable slug and first draft. Return the ID and revision with 201.
+- [x] **Staff** · `GET /staff/projects` lists one draft summary per project, including unpublished projects.
+- [x] **Staff** · `GET /staff/projects/:id/draft` opens the latest editable revision with its slug and full draft.
+- [x] **Staff** · `PUT /staff/projects/:id/draft` replaces the draft at the expected revision. Return the new revision or 409 on conflict.
+- [x] **Admin** · `POST /staff/projects/:id/publish` publishes the previewed revision. Return the published revision, 409 for a stale preview, or 422 for incomplete content.
+- [x] **Admin** · `DELETE /staff/projects/:id/publication` removes the live project while retaining its draft. Return 204.
+- [x] **Admin** · `PUT /staff/projects/order` sets the display order of all published projects in one transaction. Return 204.
 
 ### 4. Mount public portfolio routes
 
-- [ ] **Public** · `GET /projects` returns published project cards in display order, including whether each has a case study.
-- [ ] **Public** · `GET /projects/:slug` returns the published case study and ordered screenshots. Return 404 when no published case study exists for the slug.
+- [x] **Public** · `GET /projects` returns published project cards in display order, including whether each has a case study.
+- [x] **Public** · `GET /projects/:slug` returns the published case study and ordered screenshots. Return 404 when no published case study exists for the slug.
 
 ### Already mounted
 
