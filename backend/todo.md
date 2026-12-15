@@ -2,6 +2,40 @@
 
 Use the [system design](system-design.md) for the schema, permissions, and publishing rules. The contracts below are proposed v1 wire formats. Check off a route when its handler, validation, and contract tests pass.
 
+## Routes still to mount
+
+All paths in this checklist start with `/api/v1`. Staff includes editors and admins. The request and response tables below give the full payloads. Check off these entries when Fastify registers them. The later checkboxes track contract verification separately.
+
+### 1. Finish testimonial management
+
+- [x] **Admin** · `DELETE /staff/testimonials/:id/publication` removes the public testimonial and keeps its editable draft. Return 204.
+- [x] **Admin** · `PUT /staff/testimonials/order` accepts every published testimonial ID in the desired order and applies the change atomically. Return 204.
+
+### 2. Mount media routes for project images
+
+- [ ] **Staff** · `POST /staff/media` accepts one multipart image, validates it, and returns its ID, MIME type, and byte size with 201.
+- [ ] **Staff** · `GET /staff/media/:id` streams an image for dashboard preview with private, no-store caching.
+- [ ] **Public** · `GET /media/:id` streams an image referenced by published content. Return 404 for missing or draft-only assets.
+
+### 3. Mount project draft and publishing routes
+
+- [ ] **Staff** · `POST /staff/projects` creates a project with its stable slug and first draft. Return the ID and revision with 201.
+- [ ] **Staff** · `GET /staff/projects` lists one draft summary per project, including unpublished projects.
+- [ ] **Staff** · `GET /staff/projects/:id/draft` opens the latest editable revision with its slug and full draft.
+- [ ] **Staff** · `PUT /staff/projects/:id/draft` replaces the draft at the expected revision. Return the new revision or 409 on conflict.
+- [ ] **Admin** · `POST /staff/projects/:id/publish` publishes the previewed revision. Return the published revision, 409 for a stale preview, or 422 for incomplete content.
+- [ ] **Admin** · `DELETE /staff/projects/:id/publication` removes the live project while retaining its draft. Return 204.
+- [ ] **Admin** · `PUT /staff/projects/order` sets the display order of all published projects in one transaction. Return 204.
+
+### 4. Mount public portfolio routes
+
+- [ ] **Public** · `GET /projects` returns published project cards in display order, including whether each has a case study.
+- [ ] **Public** · `GET /projects/:slug` returns the published case study and ordered screenshots. Return 404 when no published case study exists for the slug.
+
+### Already mounted
+
+Fastify registers public inquiry submission, all five admin inquiry routes, the public testimonial list, and staff testimonial creation, listing, draft reading, draft saving, and admin publishing. Better Auth handles its routes under `/api/auth/*`. Route registration is recorded here independently of the acceptance checks below.
+
 ## Implementation order
 
 - [ ] Configure Fastify, PostgreSQL migrations, Better Auth, and the first admin account. Disable public sign-up and enforce admin/editor permissions in the API.
