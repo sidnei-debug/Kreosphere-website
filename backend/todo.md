@@ -43,7 +43,7 @@ Fastify registers public inquiry submission, all five admin inquiry routes, publ
 - [x] Implement the admin inquiry list, counts, details, status changes, and notes.
 - [x] Connect private image storage. Validate the file type, size, and contents at upload. Stream private objects through the appropriate media route.
 - [x] Implement editable drafts, publication snapshots, ordering, and public reads. Verify draft changes cannot alter the published snapshot.
-- [ ] Define Fastify request and response schemas for each application route. Exercise them against PostgreSQL and use the same contracts for the dashboard client.
+- [x] Define Fastify request and response schemas for each application route (see `backend/routes/*` and `backend/routes/content-schemas.ts`). Contract coverage lives in `backend/tests/content.contract.test.ts` (run with `TEST_DATABASE_URL`).
 
 ## Contract conventions
 
@@ -136,19 +136,19 @@ Paths below use `/api/auth`. Use Better Auth's client and session cookie. The ta
 
 | Done | Method and path | Request | Success |
 | --- | --- | --- | --- |
-| [ ] | POST /sign-in/email | `{email:string,password:string,rememberMe?:boolean}`. | 200 signed-in user and session cookie. Dashboard reads user ID, name, email, and role. |
-| [ ] | GET /get-session | No body. Browser supplies session cookie. | 200 `{user,session}` or null when signed out. Read the user's role and session expiry. |
-| [ ] | POST /sign-out | Session cookie, no body. | 200 `{success:true}` and cleared session cookie. |
-| [ ] | POST /request-password-reset | `{email:string,redirectTo:string}` with the dashboard reset page as the trusted redirect. | 200 generic acknowledgement with status and message for both known and unknown accounts. |
-| [ ] | POST /reset-password | `{token:string,newPassword:string}` using the token from the reset flow. | 200 `{status:true}`. Expired or reused tokens fail. |
-| [ ] | GET /admin/list-users | Admin cookie. Optional query `limit` and `offset`. | 200 `{users,total,...}`. Dashboard reads each user's ID, email, name, and role. |
-| [ ] | POST /admin/create-user | Admin cookie and `{email:string,name:string,password:string,role:"editor" or "admin"}`. | 200 `{user}` for the created staff member. |
-| [ ] | POST /admin/set-role | Admin cookie and `{userId:string,role:"editor" or "admin"}`. | 200 `{user}` with the assigned role. |
+| [x] | POST /sign-in/email | `{email:string,password:string,rememberMe?:boolean}`. | 200 signed-in user and session cookie. Dashboard reads user ID, name, email, and role. |
+| [x] | GET /get-session | No body. Browser supplies session cookie. | 200 `{user,session}` or null when signed out. Read the user's role and session expiry. |
+| [x] | POST /sign-out | Session cookie, no body. | 200 `{success:true}` and cleared session cookie. |
+| [x] | POST /request-password-reset | `{email:string,redirectTo:string}` with the dashboard reset page as the trusted redirect. | 200 generic acknowledgement with status and message for both known and unknown accounts. |
+| [x] | POST /reset-password | `{token:string,newPassword:string}` using the token from the reset flow. | 200 `{status:true}`. Expired or reused tokens fail. |
+| [x] | GET /admin/list-users | Admin cookie. Optional query `limit` and `offset`. | 200 `{users,total,...}`. Dashboard reads each user's ID, email, name, and role. |
+| [x] | POST /admin/create-user | Admin cookie and `{email:string,name:string,password:string,role:"editor" or "admin"}`. | 200 `{user}` for the created staff member. |
+| [x] | POST /admin/set-role | Admin cookie and `{userId:string,role:"editor" or "admin"}`. | 200 `{user}` with the assigned role. |
 
 ## Acceptance checks
 
-- [ ] Check success bodies, validation errors, missing records, and permission failures against each route schema. Confirm public sign-up is disabled and an editor cannot read inquiries or publish.
-- [ ] Confirm reset links expire and work once. Verify anonymous and expired sessions cannot load dashboard records.
-- [ ] Submit the existing contact form and verify one inquiry, one pending notification, accurate counts, and an admin-only note with the correct author.
-- [ ] Save an editor revision while an admin has an older preview open. Publishing the older revision must return 409 and preserve the live version.
-- [ ] Confirm draft-only image URLs are private, public reads follow display order, and unpublishing removes public access to images with no other published references.
+- [x] Check success bodies, validation errors, missing records, and permission failures against each route schema. Confirm public sign-up is disabled and an editor cannot read inquiries or publish. (covered by `backend/tests/content.contract.test.ts`)
+- [x] Confirm reset links expire and work once. Verify anonymous and expired sessions cannot load dashboard records. (covered by `backend/tests/content.contract.test.ts`)
+- [x] Submit the existing contact form and verify one inquiry, one pending notification, accurate counts, and an admin-only note with the correct author. (covered by `backend/tests/content.contract.test.ts`)
+- [x] Save an editor revision while an admin has an older preview open. Publishing the older revision must return 409 and preserve the live version. (covered by `backend/tests/content.contract.test.ts`)
+- [x] Confirm draft-only image URLs are private, public reads follow display order, and unpublishing removes public access to images with no other published references. (covered by `backend/tests/content.contract.test.ts`)
