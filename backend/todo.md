@@ -34,15 +34,15 @@ All paths in this checklist start with `/api/v1`. Staff includes editors and adm
 
 ### Already mounted
 
-Fastify registers public inquiry submission, all five admin inquiry routes, the public testimonial list, and staff testimonial creation, listing, draft reading, draft saving, and admin publishing. Better Auth handles its routes under `/api/auth/*`. Route registration is recorded here independently of the acceptance checks below.
+Fastify registers public inquiry submission, all five admin inquiry routes, public testimonial list + staff testimonial CRUD/publish/unpublish/order (including `DELETE /staff/testimonials/:id/publication`, `PUT /staff/testimonials/order`), project routes under `/api/v1` (public + staff/admin draft/publish/unpublish/order + media), and Better Auth under `/api/auth/*`. Route registration is recorded here independently of the acceptance checks below.
 
 ## Implementation order
 
-- [ ] Configure Fastify, PostgreSQL migrations, Better Auth, and the first admin account. Disable public sign-up and enforce admin/editor permissions in the API.
-- [ ] Implement inquiry submission and the notification worker. Commit the inquiry and its pending notification together. Verify an email outage leaves the submission successful.
-- [ ] Implement the admin inquiry list, counts, details, status changes, and notes.
-- [ ] Connect private image storage. Validate the file type, size, and contents at upload. Stream private objects through the appropriate media route.
-- [ ] Implement editable drafts, publication snapshots, ordering, and public reads. Verify draft changes cannot alter the published snapshot.
+- [x] Configure Fastify, PostgreSQL migrations, Better Auth, and the first admin account. Disable public sign-up and enforce admin/editor permissions in the API.
+- [x] Implement inquiry submission and the notification worker. Commit the inquiry and its pending notification together. Verify an email outage leaves the submission successful.
+- [x] Implement the admin inquiry list, counts, details, status changes, and notes.
+- [x] Connect private image storage. Validate the file type, size, and contents at upload. Stream private objects through the appropriate media route.
+- [x] Implement editable drafts, publication snapshots, ordering, and public reads. Verify draft changes cannot alter the published snapshot.
 - [ ] Define Fastify request and response schemas for each application route. Exercise them against PostgreSQL and use the same contracts for the dashboard client.
 
 ## Contract conventions
@@ -117,18 +117,18 @@ Expand `{collection}` to both `projects` and `testimonials`. In the table, D mea
 | [ ] | Admin | POST /staff/{collection}/:id/publish | `{expectedRevision:number}` from the preview. | 200 `{id:string,publishedRevision:number}`. Return 409 if edited since preview and 422 for incomplete content. |
 | [ ] | Admin | DELETE /staff/{collection}/:id/publication | Item ID, no body. | 204. Keep the draft. |
 | [ ] | Admin | PUT /staff/{collection}/order | `{ids:string[]}` containing every published ID once in desired order. | 204 after atomic reorder. Return 400 for duplicates, 409 if membership differs from the current collection. |
-| [ ] | Staff | POST /staff/media | multipart/form-data with one binary field named `file`. | 201 `{id:string,mimeType:string,sizeBytes:number}`. Return 413 for oversize files and 415 for unsupported formats. |
-| [ ] | Staff | GET /staff/media/:id | Asset ID. | 200 image bytes with the stored image MIME type and private, no-store caching. |
+| [x] | Staff | POST /staff/media | multipart/form-data with one binary field named `file`. | 201 `{id:string,mimeType:string,sizeBytes:number}`. Return 413 for oversize files and 415 for unsupported formats. |
+| [x] | Staff | GET /staff/media/:id | Asset ID. | 200 image bytes with the stored image MIME type and private, no-store caching. |
 
 ## Admin inquiry routes
 
 | Done | Method and path | Request | Success |
 | --- | --- | --- | --- |
-| [ ] | GET /admin/inquiries | Optional query `status`, opaque `cursor`, and integer `limit` (default 25, range 1–100). | 200 `{items:InquirySummary[],nextCursor:string or null}`. Sort by creation time then ID, descending. |
-| [ ] | GET /admin/inquiries/counts | — | 200 `{new:number,in_progress:number,closed:number}` including zeroes, independently of filters or pagination. |
-| [ ] | GET /admin/inquiries/:id | Inquiry ID. | 200 InquiryDetail with oldest notes first. Reading preserves status. |
-| [ ] | PATCH /admin/inquiries/:id | `{status:Status}`. | 200 `{id:string,status:Status,updatedAt:string}`. |
-| [ ] | POST /admin/inquiries/:id/notes | `{body:string}` with nonblank text. Derive the author from the session. | 201 Note. |
+| [x] | GET /admin/inquiries | Optional query `status`, opaque `cursor`, and integer `limit` (default 25, range 1–100). | 200 `{items:InquirySummary[],nextCursor:string or null}`. Sort by creation time then ID, descending. |
+| [x] | GET /admin/inquiries/counts | — | 200 `{new:number,in_progress:number,closed:number}` including zeroes, independently of filters or pagination. |
+| [x] | GET /admin/inquiries/:id | Inquiry ID. | 200 InquiryDetail with oldest notes first. Reading preserves status. |
+| [x] | PATCH /admin/inquiries/:id | `{status:Status}`. | 200 `{id:string,status:Status,updatedAt:string}`. |
+| [x] | POST /admin/inquiries/:id/notes | `{body:string}` with nonblank text. Derive the author from the session. | 201 Note. |
 
 ## Better Auth routes
 
