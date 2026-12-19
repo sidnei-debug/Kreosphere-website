@@ -98,11 +98,11 @@ type DraftSummary = {
 
 | Done | Method and path | Request | Success |
 | --- | --- | --- | --- |
-| [ ] | POST /inquiries | InquiryInput. Require nonblank required fields and valid email. Accept the contact form's option values. The server assigns status. | 201 `{"received":true}` after commit. |
-| [ ] | GET /projects | — | 200 `{items: ProjectCard[]}` in display order. |
-| [ ] | GET /projects/:slug | Published project slug. | 200 PublicCaseStudy. Return 404 for a card without a published case study. |
-| [ ] | GET /testimonials | — | 200 `{items: (TestimonialDraft & {id:string})[]}` in display order. |
-| [ ] | GET /media/:id | Asset ID. | 200 image bytes with the stored image MIME type. Return 404 unless referenced by a published version. |
+| [x] | POST /inquiries | InquiryInput. Require nonblank required fields and valid email. Accept the contact form's option values. The server assigns status. | 201 `{"received":true}` after commit. |
+| [x] | GET /projects | — | 200 `{items: ProjectCard[]}` in display order. |
+| [x] | GET /projects/:slug | Published project slug. | 200 PublicCaseStudy. Return 404 for a card without a published case study. |
+| [x] | GET /testimonials | — | 200 `{items: (TestimonialDraft & {id:string})[]}` in display order. |
+| [x] | GET /media/:id | Asset ID. | 200 image bytes with the stored image MIME type. Return 404 unless referenced by a published version. |
 
 ## Staff content routes
 
@@ -110,13 +110,13 @@ Expand `{collection}` to both `projects` and `testimonials`. In the table, D mea
 
 | Done | Access | Method and path | Request | Success |
 | --- | --- | --- | --- | --- |
-| [ ] | Staff | GET /staff/{collection} | — | 200 `{items: DraftSummary[]}`. Label is project title or testimonial attribution. |
-| [ ] | Staff | POST /staff/{collection} | Projects accept `{slug:string,draft:ProjectDraft}`. Testimonials accept `{draft:TestimonialDraft}`. | 201 `{id:string,revision:1}`. Duplicate slug returns 409. |
-| [ ] | Staff | GET /staff/{collection}/:id/draft | Item ID. | 200 `{id:string,revision:number,draft:D}`. Projects also return the stable slug. |
-| [ ] | Staff | PUT /staff/{collection}/:id/draft | `{expectedRevision:number,draft:D}`. Replace the full draft, including image references. | 200 `{id:string,revision:number}` with incremented revision. Stale revision returns 409. |
-| [ ] | Admin | POST /staff/{collection}/:id/publish | `{expectedRevision:number}` from the preview. | 200 `{id:string,publishedRevision:number}`. Return 409 if edited since preview and 422 for incomplete content. |
-| [ ] | Admin | DELETE /staff/{collection}/:id/publication | Item ID, no body. | 204. Keep the draft. |
-| [ ] | Admin | PUT /staff/{collection}/order | `{ids:string[]}` containing every published ID once in desired order. | 204 after atomic reorder. Return 400 for duplicates, 409 if membership differs from the current collection. |
+| [x] | Staff | GET /staff/{collection} | — | 200 `{items: DraftSummary[]}`. Label is project title or testimonial attribution. |
+| [x] | Staff | POST /staff/{collection} | Projects accept `{slug:string,draft:ProjectDraft}`. Testimonials accept `{draft:TestimonialDraft}`. | 201 `{id:string,revision:1}`. Duplicate slug returns 409. |
+| [x] | Staff | GET /staff/{collection}/:id/draft | Item ID. | 200 `{id:string,revision:number,draft:D}`. Projects also return the stable slug. |
+| [x] | Staff | PUT /staff/{collection}/:id/draft | `{expectedRevision:number,draft:D}`. Replace the full draft, including image references. | 200 `{id:string,revision:number}` with incremented revision. Stale revision returns 409. |
+| [x] | Admin | POST /staff/{collection}/:id/publish | `{expectedRevision:number}` from the preview. | 200 `{id:string,publishedRevision:number}`. Return 409 if edited since preview and 422 for incomplete content. |
+| [x] | Admin | DELETE /staff/{collection}/:id/publication | Item ID, no body. | 204. Keep the draft. |
+| [x] | Admin | PUT /staff/{collection}/order | `{ids:string[]}` containing every published ID once in desired order. | 204 after atomic reorder. Return 400 for duplicates, 409 if membership differs from the current collection. |
 | [x] | Staff | POST /staff/media | multipart/form-data with one binary field named `file`. | 201 `{id:string,mimeType:string,sizeBytes:number}`. Return 413 for oversize files and 415 for unsupported formats. |
 | [x] | Staff | GET /staff/media/:id | Asset ID. | 200 image bytes with the stored image MIME type and private, no-store caching. |
 

@@ -4,7 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check",
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "bun test tests/content.contract.test.ts",
+    "worker:inquiries": "bun run workers/inquiry-notifications.ts",
     "dev": "bun --watch run index.ts"
   },
   "devDependencies": {
@@ -18,6 +20,7 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.9",
     "@fastify/swagger": "^9",
     "@fastify/swagger-ui": "^5",
     "better-auth": "1.7.28",
@@ -26,6 +29,7 @@
     "fastify": "^5.12.8",
     "pg": "^8.23.1",
     "postgres": "^4.1.1",
-    "resend": "^6.41.0"
+    "resend": "^6.41.0",
+    "sharp": "^0.35.6"
   }
 }
