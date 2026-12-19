@@ -455,8 +455,26 @@ button:disabled {
   border-top: 1px solid var(--rose);
   padding-top: 1.2rem;
 }
+.testimonial-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.testimonial-controls button {
+  background: var(--burgundy);
+  color: var(--white);
+  border: 1px solid var(--rose);
+}
+.testimonial-controls button:is(:hover, :focus-visible) {
+  background: var(--white);
+  color: var(--wine);
+}
 .quote {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 .quote blockquote {
   margin: 0;
@@ -855,4 +873,26 @@ button:disabled {
   to {
     clip-path: inset(0 0 100% 0);
   }
+}
+
+.portfolio-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.portfolio-grid img {
+  width: 100%;
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.public-study {
+  max-width: 64rem;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  margin: auto;
+}
+.public-study img {
+  display: block;
+  max-width: 100%;
+  margin-block: 2rem;
 }

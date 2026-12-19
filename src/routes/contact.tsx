@@ -1,3 +1,4 @@
+import { api } from '../lib/api'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 import { options } from '../components/enquiry-options'
@@ -44,19 +45,7 @@ function Contact() {
     setBusy(true)
     setError('')
     try {
-      const response = await fetch(
-        'https://zuufktlrgqusaqmqhfzr.supabase.co/rest/v1/inquiries',
-        {
-          method: 'POST',
-          headers: {
-            apikey: 'sb_publishable_ubMzulViD-5P8MCUM817IQ_haWeQK8m',
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify({ ...inquiry, status: 'New' }),
-        },
-      )
-      if (!response.ok) throw new Error('Submission failed')
+      await api('v1/inquiries', 'POST', inquiry)
     } catch {
       setError(
         'We couldn’t send your enquiry. Your answers are still here. Please try again.',

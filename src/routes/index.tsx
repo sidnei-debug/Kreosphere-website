@@ -1,9 +1,10 @@
+import { PublicTestimonials } from '../components/public-testimonials'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { observeMotion } from '../components/viewport-motion'
-import { Button } from '@/components/ui/button'
+import { PublicProjects } from '../components/public-projects'
 import { ServiceTabs } from '../components/service-tabs'
 import { KineticSculpture } from '../components/kinetic-sculpture'
 
@@ -34,12 +35,6 @@ const services = [
     'From wood sample to enquiry',
   ],
 ]
-const briefs = [
-  'A neighbourhood bakery needs a mark that reads on a paper bag, a shop window and a thumb-sized social avatar. Picture a single-colour stamp for the bags and the same lettering painted at window scale. The everyday test is whether a customer can spot the bakery from across the street.',
-  'A ceramicist is launching a new collection. The brief pairs close-up glaze photography with a short film of the throwing process. Side lighting picks out the ridges left by the maker’s hands. A wider shot shows the size of each piece beside a place setting.',
-  'An independent record shop is planning a listening night. Posters, artist introductions and a release-day countdown carry the campaign. Each piece answers a different question: who’s playing, what the evening will sound like and how to reserve a place.',
-  'A furniture maker needs a mobile catalogue where customers can compare finishes and enquire about a made-to-order piece. The proposed product page puts dimensions beside the photographs and carries the selected finish into the enquiry, so the maker knows exactly which piece caught someone’s eye.',
-]
 const profiles = [
   [
     'Brand designer',
@@ -60,7 +55,6 @@ const profiles = [
 ]
 function Home() {
   const root = useRef<HTMLElement>(null)
-  const [category, setCategory] = useState(0)
   useGSAP(
     () => {
       const media = gsap.matchMedia()
@@ -104,24 +98,6 @@ function Home() {
     },
     { scope: root },
   )
-  useGSAP(
-    () => {
-      const cleanups = Array.from(
-        root.current!.querySelectorAll('.study-copy, .study-art'),
-      ).map((element) => {
-        element.classList.add('motion-ready')
-        const stop = observeMotion(element, (playing) =>
-          element.classList.toggle('in-view', playing),
-        )
-        return () => {
-          stop()
-          element.classList.remove('motion-ready', 'in-view')
-        }
-      })
-      return () => cleanups.forEach((cleanup) => cleanup())
-    },
-    { scope: root, dependencies: [category], revertOnUpdate: true },
-  )
   return (
     <main ref={root}>
       <section className="hero">
@@ -157,39 +133,7 @@ function Home() {
         <h2>Creativity without limits.</h2>
         <ServiceTabs services={services} />
       </section>
-      <section id="work">
-        <p className="eyebrow">Portfolio previews</p>
-        <h2>Built in the sphere.</h2>
-        <p className="intro">
-          Explore four imagined commissions. Each starts with a brief you might
-          bring to the studio and shows how a creative decision could play out
-          in practice.
-        </p>
-        <div className="filters">
-          {services.map((s, i) => (
-            <Button
-              variant="outline"
-              key={s[2]}
-              aria-pressed={category === i}
-              onClick={() => setCategory(i)}
-            >
-              {s[2]}
-            </Button>
-          ))}
-        </div>
-        <article className={'study study-' + category} aria-live="polite">
-          <div className="study-copy" key={category}>
-            <span>Concept preview</span>
-            <h3>{services[category][3]}</h3>
-            <p>{briefs[category]}</p>
-          </div>
-          <div key={'art-' + category} className="study-art" aria-hidden="true">
-            {Array.from({ length: 8 }, (_, i) => (
-              <i key={i} style={{ '--i': i } as React.CSSProperties} />
-            ))}
-          </div>
-        </article>
-      </section>
+      <PublicProjects />
       <section id="about">
         <p className="eyebrow">About us</p>
         <h2>More than a creative agency.</h2>
@@ -225,17 +169,7 @@ function Home() {
           ))}
         </div>
       </section>
-      <section id="testimonials">
-        <h2>Testimonials</h2>
-        <figure className="quote">
-          <figcaption>Sample testimonial · Brand launch</figcaption>
-          <blockquote>
-            “The first time we saw the packaging beside the website, it felt
-            like the same brand. Even the little thank-you card sounded like
-            us.”
-          </blockquote>
-        </figure>
-      </section>
+      <PublicTestimonials />
       <section className="closing">
         <h2>What are you working on?</h2>
         <p className="intro">
