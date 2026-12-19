@@ -13,3 +13,7 @@ __unconfig*
 todos.json
 /todo.md
 /IMPLEMENTATION.md
+
+# Local editor preferences and agent instructions
+/.vscode/settings.json
+/AGENTS.md
