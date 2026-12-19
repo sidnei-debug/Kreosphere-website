@@ -6,11 +6,13 @@ import mark from '../../Logomark.png'
 
 // A twisted ribbon built from thin metallic hoops. Each slice occupies
 // a different plane, so pointer movement changes the visible silhouette.
+// Keep SSR and browser CSS serialization at the same precision.
+const coordinate = (value: number) => Math.round(value * 1000) / 1000
 const hoops = Array.from({ length: 42 }, (_, index) => {
   const t = index / 41
   return {
-    transform: `rotateZ(${t * 158 - 79}deg) rotateY(${t * 112 - 56}deg) translateX(${Math.sin(t * Math.PI * 2) * 9}%)`,
-    borderRadius: `${44 + t * 6}% ${54 - t * 4}% 47% 53%`,
+    transform: `rotateZ(${coordinate(t * 158 - 79)}deg) rotateY(${coordinate(t * 112 - 56)}deg) translateX(${coordinate(Math.sin(t * Math.PI * 2) * 9)}%)`,
+    borderRadius: `${coordinate(44 + t * 6)}% ${coordinate(54 - t * 4)}% 47% 53%`,
   }
 })
 
