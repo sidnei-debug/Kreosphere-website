@@ -1,3 +1,4 @@
+import { SessionLoader } from '../components/session-loader'
 import { Button } from '@/components/ui/button'
 import { StaffSidebar } from '../components/staff-sidebar'
 import wordmark from '../../IT project- Kreosphere build logo white secondary.png'
@@ -20,10 +21,12 @@ function Workspace() {
   )
   const action = useAction()
   const user = data?.user
-  const dashboard =
-    !!user &&
-    !login &&
-    !['/admin/forgot-password', '/admin/reset-password'].includes(path)
+  const recovery = ['/admin/forgot-password', '/admin/reset-password'].includes(
+    path,
+  )
+  // Password recovery works independently of an existing session.
+  if (!recovery && !error && data === undefined) return <SessionLoader />
+  const dashboard = !!user && !login && !recovery
   return (
     <div className={dashboard ? 'workspace workspace-dashboard' : 'workspace'}>
       {dashboard && (
@@ -48,14 +51,12 @@ function Workspace() {
         </header>
       )}
       <main>
-        {['/admin/forgot-password', '/admin/reset-password'].includes(path) ? (
+        {recovery ? (
           <Outlet />
         ) : error ? (
           <p role="alert">
             {error} <Button onClick={reload}>Retry</Button>
           </p>
-        ) : data === undefined ? (
-          <p>Checking session…</p>
         ) : !user ? (
           login ? (
             <Outlet />

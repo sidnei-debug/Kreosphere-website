@@ -1,3 +1,4 @@
+import { SessionLoader } from '../components/session-loader'
 import { Label } from '@/components/ui/label'
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
@@ -9,16 +10,21 @@ export const Route = createFileRoute('/admin/login')({ component: Login })
 function Login() {
   const [visible, setVisible] = useState(false)
   const { busy, error, run } = useAction()
+  const [redirecting, setRedirecting] = useState(false)
   return (
     <section>
+      {/* Preserve the form on failed sign-in and cover the redirect on success. */}
+      {(busy || redirecting) && <SessionLoader />}
       <h1>Staff sign-in</h1>
       <p className="muted">Use your studio account to open the workspace.</p>
       <form
+        inert={busy || redirecting}
         onSubmit={(e) => {
           e.preventDefault()
           const body = Object.fromEntries(new FormData(e.currentTarget))
           void run(async () => {
             await api('auth/sign-in/email', 'POST', body)
+            setRedirecting(true)
             location.assign('/admin')
           })
         }}
