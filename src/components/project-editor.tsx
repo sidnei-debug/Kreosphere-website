@@ -28,11 +28,9 @@ export function ProjectEditor({ initial }: { initial?: ProjectDraftResponse }) {
   const [saved, setSaved] = useState(initial?.draft)
   const [revision, setRevision] = useState(initial?.revision)
   const [slug, setSlug] = useState(initial?.slug ?? '')
-  const [message, setMessage] = useState('')
   const path = 'v1/staff/projects'
   function change(patch: Partial<ProjectDraft>) {
     setDraft({ ...draft, ...patch })
-    setMessage('')
   }
   const study = draft.caseStudy
   function files(screenshots: ImageRef[]) {
@@ -45,6 +43,7 @@ export function ProjectEditor({ initial }: { initial?: ProjectDraftResponse }) {
     const image = { assetId: asset.id, altText: '' }
     if (cover) change({ cover: image })
     else files([...(study?.screenshots ?? []), image])
+    return 'Image uploaded. Save the draft to keep this change.'
   }
   function picker(label: string, cover: boolean) {
     return (
@@ -99,6 +98,7 @@ export function ProjectEditor({ initial }: { initial?: ProjectDraftResponse }) {
                   to: '/admin/projects/$id',
                   params: { id: created.id },
                 })
+                return 'Project draft created.'
               } else {
                 const result = await api<SaveDraftResponse>(
                   path + '/' + initial.id + '/draft',
@@ -107,7 +107,7 @@ export function ProjectEditor({ initial }: { initial?: ProjectDraftResponse }) {
                 )
                 setRevision(result.revision)
                 setSaved(draft)
-                setMessage('Saved revision ' + result.revision)
+                return 'Project revision ' + result.revision + ' saved.'
               }
             })
           }}
@@ -289,16 +289,18 @@ export function ProjectEditor({ initial }: { initial?: ProjectDraftResponse }) {
                     'POST',
                     { expectedRevision: revision },
                   )
-                  setMessage('Published revision ' + result.publishedRevision)
+                  return (
+                    'Project revision ' +
+                    result.publishedRevision +
+                    ' published.'
+                  )
                 })
               }
             >
               Publish revision {revision}
             </Button>
           )}
-          <p role={action.error ? 'alert' : 'status'}>
-            {action.error || message}
-          </p>
+          {action.error && <p>{action.error}</p>}
           {action.error && initial && (
             <Button onClick={() => location.reload()}>
               Discard local edits and reload

@@ -31,6 +31,7 @@ export function ContentList({
     ;[ids[index], ids[index + offset]] = [ids[index + offset], ids[index]]
     await api(path + '/order', 'PUT', { ids })
     reload()
+    return 'Publication order updated.'
   }
   return (
     <section>
@@ -133,6 +134,9 @@ export function ContentList({
                             'DELETE',
                           )
                           reload()
+                          return project
+                            ? 'Project unpublished. Draft retained.'
+                            : 'Testimonial unpublished. Draft retained.'
                         })
                     }}
                   >

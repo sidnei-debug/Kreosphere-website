@@ -1,3 +1,4 @@
+import { rememberNotice } from '../components/notifications'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ function ResetPassword() {
             const newPassword = new FormData(e.currentTarget).get('password')
             void action.run(async () => {
               await api('auth/reset-password', 'POST', { token, newPassword })
+              rememberNotice('reset')
               location.replace('/admin/login')
             })
           }}

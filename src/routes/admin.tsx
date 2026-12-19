@@ -1,3 +1,4 @@
+import { rememberNotice } from '../components/notifications'
 import { SessionLoader } from '../components/session-loader'
 import { Button } from '@/components/ui/button'
 import { StaffSidebar } from '../components/staff-sidebar'
@@ -37,6 +38,7 @@ function Workspace() {
           onSignOut={() =>
             void action.run(async () => {
               await api('auth/sign-out', 'POST', {})
+              rememberNotice('signedOut')
               location.assign('/admin/login')
             })
           }

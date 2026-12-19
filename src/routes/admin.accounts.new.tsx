@@ -36,6 +36,7 @@ function NewAccount() {
           void action.run(async () => {
             await api('auth/admin/create-user', 'POST', body)
             await navigate({ to: '/admin/accounts' })
+            return 'Staff account created.'
           })
         }}
       >

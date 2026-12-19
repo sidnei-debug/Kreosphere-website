@@ -31,6 +31,7 @@ function NewDraft() {
               to: '/admin/testimonials/$id',
               params: { id: saved.id },
             })
+            return 'Testimonial draft created.'
           })
         }}
       >

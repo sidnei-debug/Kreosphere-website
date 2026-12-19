@@ -1,3 +1,4 @@
+import { rememberNotice } from '../components/notifications'
 import { SessionLoader } from '../components/session-loader'
 import { Label } from '@/components/ui/label'
 import { useState } from 'react'
@@ -25,6 +26,7 @@ function Login() {
           void run(async () => {
             await api('auth/sign-in/email', 'POST', body)
             setRedirecting(true)
+            rememberNotice('signedIn')
             location.assign('/admin')
           })
         }}

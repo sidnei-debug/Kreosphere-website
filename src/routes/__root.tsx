@@ -1,3 +1,4 @@
+import { NotificationProvider } from '../components/notifications'
 import {
   useRouterState,
   HeadContent,
@@ -119,7 +120,7 @@ function Document({ children }: { children: React.ReactNode }) {
             </header>
           </>
         )}
-        {children}
+        <NotificationProvider>{children}</NotificationProvider>
         {!staff && (
           <footer className="studio-footer">
             <div className="footer-main">

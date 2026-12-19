@@ -1,3 +1,4 @@
+import { useNotify } from '../components/notifications'
 import { api } from '../lib/api'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
@@ -27,6 +28,7 @@ const labels = {
 }
 function Contact() {
   const navigate = useNavigate()
+  const notify = useNotify()
   const sending = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -47,13 +49,16 @@ function Contact() {
     try {
       await api('v1/inquiries', 'POST', inquiry)
     } catch {
-      setError(
-        'We couldn’t send your enquiry. Your answers are still here. Please try again.',
-      )
+      const message =
+        'We couldn’t send your enquiry. Your answers are still here. Please try again.'
+      setError(message)
+      notify(message, 'error')
       sending.current = false
       setBusy(false)
       return
     }
+    // Confirm the actual submission only, never a direct visit to the success page.
+    notify('Your project enquiry was sent.')
     await navigate({ to: '/success' })
   }
   return (

@@ -51,7 +51,6 @@ function DraftEditor({
   // Preview unsaved wording without changing the revision used for publishing.
   const [preview, setPreview] = useState(initial.draft)
   const [dirty, setDirty] = useState(false)
-  const [message, setMessage] = useState('')
   return (
     <>
       <p>Draft revision {saved.revision}</p>
@@ -60,12 +59,10 @@ function DraftEditor({
           onChange={(event) => {
             setPreview(readTestimonial(event.currentTarget))
             setDirty(true)
-            setMessage('')
           }}
           onSubmit={(e) => {
             e.preventDefault()
             const draft = readTestimonial(e.currentTarget)
-            setMessage('')
             void action.run(async () => {
               const result = await api<SaveDraftResponse>(
                 path + '/draft',
@@ -74,7 +71,7 @@ function DraftEditor({
               )
               setSaved({ ...result, draft })
               setDirty(false)
-              setMessage('Draft saved.')
+              return 'Testimonial draft saved.'
             })
           }}
         >
@@ -103,7 +100,6 @@ function DraftEditor({
             <Button
               disabled={dirty || action.busy}
               onClick={() => {
-                setMessage('')
                 void action.run(async () => {
                   if (
                     !saved.draft.quote.trim() ||
@@ -123,8 +119,10 @@ function DraftEditor({
                     'POST',
                     { expectedRevision: saved.revision },
                   )
-                  setMessage(
-                    'Published revision ' + result.publishedRevision + '.',
+                  return (
+                    'Testimonial revision ' +
+                    result.publishedRevision +
+                    ' published.'
                   )
                 })
               }}
@@ -132,9 +130,7 @@ function DraftEditor({
               Publish saved revision
             </Button>
           )}
-          <p role={action.error ? 'alert' : 'status'}>
-            {action.error || message}
-          </p>
+          {action.error && <p>{action.error}</p>}
           {action.error && (
             <Button variant="outline" onClick={() => location.reload()}>
               Discard local edits and reload

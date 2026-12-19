@@ -28,6 +28,7 @@ function ForgotPassword() {
                 redirectTo: location.origin + '/admin/reset-password',
               })
               setSent(true)
+              return 'Password reset requested. Check your inbox.'
             })
           }}
         >

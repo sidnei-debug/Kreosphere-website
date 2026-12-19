@@ -1,3 +1,4 @@
+import { rememberNotice, useNotify } from '../components/notifications'
 import { useEffect, useState } from 'react'
 
 export async function api<T>(
@@ -27,8 +28,10 @@ export async function api<T>(
       response.status === 401 &&
       location.pathname.startsWith('/admin') &&
       location.pathname !== '/admin/login'
-    )
+    ) {
+      rememberNotice('expired')
       location.assign('/admin/login')
+    }
     throw new Error(
       Object.values(data.error?.fields ?? {}).join(' · ') ||
         data.error?.message ||
@@ -68,15 +71,20 @@ export function useApi<T>(path: string | null) {
 }
 
 export function useAction() {
+  const notify = useNotify()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  async function run(action: () => Promise<void>) {
+  // Cancelled actions return nothing. Only completed changes return a confirmation.
+  async function run(action: () => Promise<string | void>) {
     setBusy(true)
     setError('')
     try {
-      await action()
+      const confirmation = await action()
+      if (confirmation) notify(confirmation)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Request failed')
+      const message = e instanceof Error ? e.message : 'Request failed'
+      setError(message)
+      notify(message, 'error')
     } finally {
       setBusy(false)
     }

@@ -66,6 +66,7 @@ function Accounts() {
                           role,
                         })
                         reload()
+                        return 'Staff role updated.'
                       })
                     }}
                   >

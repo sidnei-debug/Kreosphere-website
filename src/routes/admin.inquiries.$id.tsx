@@ -54,6 +54,7 @@ function Detail({ id }: { id: string }) {
               void action.run(async () => {
                 await api(path, 'PATCH', { status })
                 reload()
+                return 'Inquiry status updated.'
               })
             }}
           >
@@ -113,6 +114,7 @@ function Detail({ id }: { id: string }) {
                 await api(path + '/notes', 'POST', { body })
                 f.reset()
                 reload()
+                return 'Internal note added.'
               })
             }}
           >
