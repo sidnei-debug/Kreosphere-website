@@ -30,7 +30,7 @@ The legacy public URLs redirect to their corresponding routes. Make public-site 
 
 ## Project enquiries
 
-The form sends a browser-side POST to the configured Supabase project's `inquiries` table, including during local development. Its REST endpoint and publishable key are configured in [the contact route](src/routes/contact.tsx). For local submission tests, mock the request or point it at a test project with the same table and permission to insert.
+The contact form posts to Fastify at `/api/v1/inquiries`. PostgreSQL stores the submission and its pending email notification together. Run the inquiry worker to deliver the notification. Use a test database for local submission checks.
 
 Each submission records the selected service and contact details with status `New`. The project name and brief share the `message` field. Budget ranges are in Nigerian naira. A successful insert opens the confirmation page. If the request fails, the form keeps the visitor's answers for a retry.
 
@@ -57,3 +57,7 @@ The site uses Bricolage Grotesque for headlines and DM Sans for body text. The f
 | `bun run check`     | Check formatting with Prettier                                  |
 | `bun run format`    | Write formatting changes and apply ESLint fixes                 |
 | `bun run build`     | Generate the route tree and build the client and server bundles |
+
+### Staff workspace
+
+Run Fastify in `backend/` with `bun run dev`, then start the frontend from the repository root with `npm run dev`. Open `/admin/login` on the frontend and sign in with a provisioned account. Vite forwards `/api` to Fastify on port 5050. Set `FASTIFY_ORIGIN` to override that development target. In production, route `/api/*` on the frontend origin to Fastify and configure `DASHBOARD_URL` and `BETTER_AUTH_URL` for the public origin. Password recovery uses the backend's Resend sender.
