@@ -5,9 +5,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { InquiryList } from '../components/inquiry-list'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import { AdminOnly } from '../components/staff-access'
 import { useApi } from '../lib/api'
@@ -30,27 +31,29 @@ function Inbox() {
   )
   return (
     <section>
-      <h1>Inquiries</h1>
-      <Label>
-        Filter by status
-        <Select
-          value={status || 'all'}
-          onValueChange={(value) => {
-            filter(value === 'all' ? '' : value)
-            setPages([])
-          }}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            <SelectItem value="new">New</SelectItem>
-            <SelectItem value="in_progress">In progress</SelectItem>
-            <SelectItem value="closed">Closed</SelectItem>
-          </SelectContent>
-        </Select>
-      </Label>
+      <div className="heading">
+        <h1>Inquiries</h1>
+        <Label>
+          Filter by status
+          <Select
+            value={status || 'all'}
+            onValueChange={(value) => {
+              filter(value === 'all' ? '' : value)
+              setPages([])
+            }}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All statuses</SelectItem>
+              <SelectItem value="new">New</SelectItem>
+              <SelectItem value="in_progress">In progress</SelectItem>
+              <SelectItem value="closed">Closed</SelectItem>
+            </SelectContent>
+          </Select>
+        </Label>
+      </div>
       {error ? (
         <p role="alert">
           {error} <Button onClick={reload}>Retry</Button>
@@ -60,21 +63,9 @@ function Inbox() {
       ) : (
         <>
           {data.items.length === 0 ? (
-            <p>No inquiries match this view.</p>
+            <p className="panel">No inquiries match this view.</p>
           ) : (
-            <ul className="records">
-              {data.items.map((i) => (
-                <li key={i.id}>
-                  <Link to="/admin/inquiries/$id" params={{ id: i.id }}>
-                    <strong>{i.name}</strong>
-                    <span>
-                      {i.service} · {i.status.replace('_', ' ')}
-                    </span>
-                    <time>{new Date(i.createdAt).toLocaleDateString()}</time>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <InquiryList items={data.items} />
           )}
           <div className="pager">
             <Button
@@ -83,6 +74,7 @@ function Inbox() {
             >
               Previous
             </Button>
+            <span>Page {pages.length + 1}</span>
             <Button
               disabled={!data.nextCursor}
               onClick={() => {
