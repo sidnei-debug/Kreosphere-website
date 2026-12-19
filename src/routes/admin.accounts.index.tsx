@@ -28,8 +28,12 @@ function Accounts() {
   const action = useAction()
   return (
     <section>
-      <h1>Staff accounts</h1>
-      <Link to="/admin/accounts/new">Create account →</Link>
+      <div className="heading">
+        <h1>Staff accounts</h1>
+        <Button asChild>
+          <Link to="/admin/accounts/new">Create account</Link>
+        </Button>
+      </div>
       {error ? (
         <p role="alert">
           {error} <Button onClick={reload}>Retry</Button>
@@ -38,11 +42,17 @@ function Accounts() {
         <p>Loading accounts…</p>
       ) : (
         <>
-          <ul className="records">
+          <ul className="records accounts">
             {data.users.map((u) => (
               <li key={u.id}>
-                <strong>{u.name}</strong>
-                <p>{u.email}</p>
+                <span className="staff-avatar" aria-hidden="true">
+                  {u.name.charAt(0).toUpperCase()}
+                </span>
+                <div>
+                  <strong>{u.name}</strong>{' '}
+                  {u.id === staff?.id && <span className="badge">You</span>}
+                  <p className="muted">{u.email}</p>
+                </div>
                 <Label>
                   Role
                   <Select
@@ -59,7 +69,7 @@ function Accounts() {
                       })
                     }}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger aria-label={'Role for ' + u.name}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

@@ -25,6 +25,10 @@ function NewAccount() {
     <section>
       <Link to="/admin/accounts">← Accounts</Link>
       <h1>Create staff account</h1>
+      <p className="muted">
+        Editors manage drafts. Admins can also publish, read inquiries and
+        manage accounts.
+      </p>
       <form
         onSubmit={(e) => {
           e.preventDefault()

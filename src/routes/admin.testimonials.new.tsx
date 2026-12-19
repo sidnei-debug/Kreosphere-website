@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
+import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { api, useAction } from '../lib/api'
 import { Button } from '../components/ui/button'
 import {
@@ -15,6 +15,7 @@ function NewDraft() {
   const navigate = useNavigate()
   return (
     <section>
+      <Link to="/admin/testimonials">← Testimonials</Link>
       <h1>New testimonial</h1>
       <form
         onSubmit={(e) => {

@@ -556,3 +556,177 @@
   text-transform: none;
   letter-spacing: normal;
 }
+
+/* Content management and live previews */
+.workspace .draft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 1rem;
+}
+.workspace .draft-grid a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  text-decoration: none;
+  padding: 1.25rem;
+  border-radius: 1rem;
+  color: var(--wine);
+}
+.workspace .draft-grid a:hover {
+  border-color: var(--rose);
+  box-shadow: 0 5px 15px #4315280a;
+}
+.workspace .draft-grid strong {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+.workspace .draft-grid small,
+.workspace .order-label small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: auto;
+}
+.workspace .publish-order {
+  padding: 0;
+  list-style: none;
+}
+.workspace .publish-order li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+.workspace .order-label {
+  font-weight: 600;
+}
+.workspace .publish-order button {
+  padding: 0.65rem;
+}
+.workspace .edit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.workspace .edit-grid form {
+  margin: 0;
+  max-width: none;
+}
+.workspace .upload-field {
+  border: 1px dashed #b78d9b;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  background: #fff9fa;
+}
+.workspace .upload-field input {
+  border: none;
+  padding: 0.4rem 0;
+  background: transparent;
+  font-size: 0.85rem;
+}
+.workspace input::file-selector-button {
+  border: 0;
+  color: var(--burgundy);
+  background: #f6d7df;
+  padding: 0.65rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+.workspace .preview-column {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.workspace .preview-column blockquote {
+  margin: 1.5rem 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: var(--burgundy);
+}
+.workspace .preview-column img {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+}
+.workspace fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.workspace fieldset > div label {
+  width: 100%;
+}
+.workspace .accounts li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) 10rem;
+  gap: 1rem;
+}
+.workspace .accounts p {
+  margin: 0;
+}
+.workspace .accounts label {
+  font-size: 0.8rem;
+}
+@media (max-width: 62rem) {
+  .workspace .edit-grid {
+    grid-template-columns: 100%;
+  }
+  .workspace .accounts li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .workspace .accounts label {
+    grid-column: 1/-1;
+  }
+}
+
+/* Shared sign-in and recovery layout */
+.workspace:not(.workspace-dashboard) {
+  background:
+    radial-gradient(ellipse at top right, #702c46, transparent 60%), var(--wine);
+}
+.workspace:not(.workspace-dashboard) > header {
+  background: transparent;
+  border-bottom: 1px solid #ffffff25;
+  font-size: 0.9rem;
+}
+.workspace:not(.workspace-dashboard) main {
+  max-width: 28rem;
+  background: white;
+  border-radius: 1.4rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  width: calc(100% - 2rem);
+  margin-top: clamp(2rem, 10vh, 7rem);
+  box-shadow: 0 15px 45px #19071030;
+}
+.workspace:not(.workspace-dashboard) h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+.workspace:not(.workspace-dashboard) form {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+.workspace:not(.workspace-dashboard) form > button {
+  width: 100%;
+}
+.workspace .password-field {
+  margin-top: 0.55rem;
+}
+.workspace .password-field button {
+  color: var(--wine);
+  background: white;
+}
+.workspace :is(form, section) > p:empty {
+  display: none;
+}

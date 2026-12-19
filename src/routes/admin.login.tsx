@@ -12,6 +12,7 @@ function Login() {
   return (
     <section>
       <h1>Staff sign-in</h1>
+      <p className="muted">Use your studio account to open the workspace.</p>
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -48,7 +49,7 @@ function Login() {
           </div>
         </div>
         {error && <p role="alert">{error}</p>}
-        <Button disabled={busy}>Sign in</Button>
+        <Button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
       </form>
       <Link to="/admin/forgot-password">Forgot your password?</Link>
     </section>
