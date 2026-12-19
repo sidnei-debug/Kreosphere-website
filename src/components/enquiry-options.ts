@@ -1,0 +1,37 @@
+export const options = {
+  service: [
+    ['Branding', 'Branding & Identity'],
+    ['Graphic Design', 'Graphic Design'],
+    ['Social Media', 'Social Media Management'],
+    ['Photography', 'Photography'],
+    ['Videography', 'Videography'],
+    ['Digital Marketing', 'Digital Marketing'],
+    ['Web Development', 'Web Development'],
+    ['Creative Tech', 'Creative Technology'],
+    ['Other', 'Other'],
+  ],
+  budget: [
+    ['Under ₦100,000', 'Under ₦100,000'],
+    ['₦100,000 - ₦250,000', '₦100,000 - ₦250,000'],
+    ['₦250,000 - ₦500,000', '₦250,000 - ₦500,000'],
+    ['₦500,000 - ₦1,000,000', '₦500,000 - ₦1,000,000'],
+    ['₦1,000,000+', '₦1,000,000+'],
+    ['Not sure yet', "I'm not sure yet"],
+  ],
+  timeline: [
+    ['As soon as possible', 'As soon as possible'],
+    ['Within 2 weeks', 'Within 2 weeks'],
+    ['Within 1 month', 'Within 1 month'],
+    ['1 - 3 months', '1 - 3 months'],
+    ['Flexible', "I'm flexible"],
+  ],
+  source: [
+    ['Instagram', 'Instagram'],
+    ['Facebook', 'Facebook'],
+    ['LinkedIn', 'LinkedIn'],
+    ['TikTok', 'TikTok'],
+    ['Referral', 'Referral'],
+    ['Google', 'Google'],
+    ['Other', 'Other'],
+  ],
+}

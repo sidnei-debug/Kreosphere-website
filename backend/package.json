@@ -1,0 +1,35 @@
+{
+  "name": "backend",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "bun test tests/content.contract.test.ts",
+    "worker:inquiries": "bun run workers/inquiry-notifications.ts",
+    "dev": "bun --watch run index.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "tsx": "^4.23.15"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.9",
+    "@fastify/swagger": "^9",
+    "@fastify/swagger-ui": "^5",
+    "better-auth": "1.7.28",
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "fastify": "^5.12.8",
+    "pg": "^8.23.1",
+    "postgres": "^4.1.1",
+    "resend": "^6.41.0",
+    "sharp": "^0.35.6"
+  }
+}
